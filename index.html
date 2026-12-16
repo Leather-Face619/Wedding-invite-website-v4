@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071322">
+  <title>Priya &amp; Arjun · A Sacred Journey</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<a class="skip" href="#blessings" data-i18n="skip"></a>
+
+<!-- ============ HUD ============ -->
+<header class="hud">
+  <a class="brand" href="#entrance" aria-label="Priya and Arjun">P<span>&amp;</span>A</a>
+  <button class="lang" id="langBtn" type="button"></button>
+</header>
+
+<!-- falling petals (start after the doors open) -->
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<audio id="music" src="https://shaditales5.pages.dev/assets/sajna.mp3" loop preload="auto"></audio>
+
+<main class="journey">
+
+  <!-- ============ 1. ENTRANCE — temple ============ -->
+  <section class="scene" id="entrance">
+    <div class="stage">
+      <img class="img unlit" src="https://shaditales5.pages.dev/assets/temple-unlit.webp" alt="" aria-hidden="true">
+      <img class="img lit" id="templeLit" src="https://shaditales5.pages.dev/assets/temple.webp" alt="An illuminated sandstone temple under a navy night sky">
+      <div class="clouds" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="stars" data-count="40" aria-hidden="true"></div>
+      <div class="ent-shade"></div>
+
+      <div class="ent-text" id="entText">
+        <p class="kicker" data-i18n="invited"></p>
+        <h1 class="names">Priya <em>&amp;</em> Arjun</h1>
+        <p class="dates" data-i18n="dates"></p>
+        <p class="together" data-i18n="together"></p>
+      </div>
+
+      <button class="light-btn" id="lightBtn" type="button">
+        <span class="diya" aria-hidden="true"></span>
+        <span data-i18n="tap"></span>
+      </button>
+
+      <div class="warm-out" id="warmOut"></div>
+    </div>
+  </section>
+
+  <!-- ============ 2. HALL — corridor ============ -->
+  <section class="scene" id="hall">
+    <div class="stage">
+      <img class="img" id="hallImg" src="https://shaditales5.pages.dev/assets/hall.webp" alt="A carved temple corridor glowing with warm lamps">
+      <div class="hall-shade"></div>
+      <p class="scene-words" id="hallWords"><span data-i18n="hall1"></span><br><span data-i18n="hall2"></span></p>
+      <div class="warm-in" id="warmIn"></div>
+    </div>
+  </section>
+
+  <!-- ============ 3. THRESHOLD — doors open ============ -->
+  <section class="scene" id="threshold">
+    <div class="stage door-stage">
+      <div class="sanct-glow"></div>
+      <img class="sanct-art" id="sanctArt" src="https://shaditales5.pages.dev/assets/blessing.webp" alt="A devotional Ram Darbar illustration">
+      <p class="scene-words th-words" id="thWords"><span data-i18n="th1"></span><br><span data-i18n="th2"></span></p>
+      <div class="door left" id="doorL"></div>
+      <div class="door right" id="doorR"></div>
+    </div>
+  </section>
+
+  <!-- ============ 4. BLESSINGS ============ -->
+  <section class="blessings" id="blessings">
+    <div class="bl-bg"></div>
+    <div class="bl-inner">
+      <span class="bl-star rv">✦</span>
+      <p class="bl-kicker rv" data-i18n="blKicker"></p>
+      <h2 class="bl-title rv" data-i18n="blTitle"></h2>
+      <p class="bl-fam rv" data-i18n="bride"></p>
+      <p class="bl-and rv" data-i18n="and"></p>
+      <p class="bl-fam rv" data-i18n="groom"></p>
+      <p class="bl-invite rv" data-i18n="blInvite"></p>
+      <span class="bl-rule rv"></span>
+      <p class="bl-date rv" id="weddingDate"></p>
+      <a class="btn-gold rv" id="saveDate" href="#" target="_blank" rel="noopener" data-i18n="saveDate"></a>
+    </div>
+  </section>
+
+  <!-- ============ 5. CEREMONIES ============ -->
+  <section class="scene" id="ceremonies">
+    <div class="stage cer-stage">
+      <div class="cards" id="cards"><!-- rendered by script.js --></div>
+      <div class="cer-dots" id="cerDots"></div>
+    </div>
+  </section>
+
+  <!-- ============ 6. RIVER / VENUE ============ -->
+  <section class="scene" id="river">
+    <div class="stage">
+      <img class="img" id="riverImg" src="https://shaditales5.pages.dev/assets/river.webp" alt="Royal lakeside buildings and golden reflections at night">
+      <div class="river-shade"></div>
+      <div class="stars" data-count="26" aria-hidden="true"></div>
+      <div class="river-text" id="riverText">
+        <p class="kicker" data-i18n="rvKicker"></p>
+        <h2 data-i18n="rvTitle"></h2>
+        <p class="venue"><span class="spark">✺</span><span data-i18n="venue"></span></p>
+        <p class="addr" data-i18n="addr"></p>
+        <p class="reply-by" data-i18n="replyBy"></p>
+        <div class="rv-actions">
+          <a class="btn-glass" href="#rsvp" data-i18n="reply"></a>
+          <a class="btn-link" href="https://www.google.com/maps/dir/?api=1&destination=Lake%20Pichola%2C%20Udaipur%2C%20Rajasthan" target="_blank" rel="noopener" data-i18n="directions"></a>
+        </div>
+        <p class="love" data-i18n="love"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. RSVP ============ -->
+  <section class="rsvp" id="rsvp">
+    <p class="rs-names rv">Priya &amp; Arjun</p>
+    <h2 class="rs-title rv" data-i18n="rsTitle"></h2>
+
+    <form class="rs-form rv" id="rsvpForm" novalidate>
+      <label><span data-i18n="fName"></span>
+        <input type="text" id="fName" autocomplete="name" required>
+      </label>
+      <label><span data-i18n="fReply"></span>
+        <select id="fReply">
+          <option value="yes" data-i18n="yes"></option>
+          <option value="no" data-i18n="no"></option>
+        </select>
+      </label>
+      <label id="guestWrap"><span data-i18n="fGuests"></span>
+        <input type="number" id="fGuests" min="1" max="20" value="1">
+      </label>
+      <label><span data-i18n="fNote"></span>
+        <textarea id="fNote" rows="3"></textarea>
+      </label>
+      <button class="btn-wa" type="submit" id="waBtn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+        <span data-i18n="wa"></span>
+      </button>
+      <p class="wa-hint" data-i18n="waHint"></p>
+    </form>
+
+    <button class="music-btn" id="musicBtn" type="button">
+      <span class="bars"><i></i><i></i><i></i></span>
+      <span id="musicLabel" data-i18n="musicPlay"></span>
+    </button>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
